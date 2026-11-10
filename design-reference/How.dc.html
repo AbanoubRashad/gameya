@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إزاي بتشتغل — جمعية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3E6CF}
+a{color:#A63F1F}a:hover{color:#7A2C14}
+</style>
+</helmet>
+<div dir="rtl" style="background: #F3E6CF; color: #2A1E17; font-family: 'Noto Kufi Arabic', sans-serif">
+  <div style="background: #2A1E17; color: #F3E6CF; text-align: center; font-size: 13px; padding: 8px 16px">نسخة تجريبية · مشروع بورتفوليو · مفيش فلوس حقيقية بتتحرك</div>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
+    <nav aria-label="الرئيسية" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; border-bottom: 2px solid #2A1E17">
+      <a href="Balcony.dc.html" style="font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 40px; line-height: 1; color: #A63F1F; text-decoration: none">جمعية</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 15px; font-weight: 600">
+        <a href="How.dc.html" style="color: #A63F1F; text-decoration: underline; text-underline-offset: 6px">إزاي بتشتغل</a>
+        <a href="About.dc.html" style="color: #2A1E17; text-decoration: none">من إحنا</a>
+        <a href="Card.dc.html" style="color: #2A1E17; text-decoration: none">الكارت</a>
+        <a href="Careers.dc.html" style="color: #2A1E17; text-decoration: none">شغل معانا</a>
+        <a href="Blog.dc.html" style="color: #2A1E17; text-decoration: none">النصايح</a>
+        <a href="Contact.dc.html" style="color: #2A1E17; text-decoration: none">كلمنا</a>
+      </div>
+      <a href="Join.dc.html" style="height: 46px; padding: 0 22px; border-radius: 999px; background: #1F5B5B; color: #F3E6CF; font-weight: 600; text-decoration: none; display: flex; align-items: center">ادخل جمعية</a>
+    </nav>
+
+    <section style="padding: 56px 0 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
+      <h1 style="margin: 0; font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 76px; line-height: 1.2">من السبت لإيدك<br>في ٧ خطوات</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.9; max-width: 640px">اختار المبلغ والمدة ودورك، وشوف قسطك بالظبط قبل ما تمضي على أي حاجة.</p>
+    </section>
+
+    <section aria-label="الحاسبة" style="display: flex; flex-wrap: wrap; gap: 0; border: 3px solid #2A1E17; box-shadow: 10px 10px 0 #1F5B5B; margin-bottom: 72px; background: #FFF9EC">
+      <div style="flex: 1 1 560px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 26px; border-left: 3px solid #2A1E17">
+        <h2 style="margin: 0; font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 38px">احسبها بنفسك</h2>
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-weight: 700">١ · مبلغ القبض</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ amounts }}" as="o" hint-placeholder-count="5">
+              <button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height: 46px; padding: 0 18px; border-radius: 999px; border: 2px solid #2A1E17; background: {{ o.bg }}; color: {{ o.fg }}; font-family: inherit; font-weight: 700; font-size: 15px">{{ o.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-weight: 700">٢ · المدة</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ durations }}" as="o" hint-placeholder-count="3">
+              <button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height: 46px; padding: 0 22px; border-radius: 999px; border: 2px solid #2A1E17; background: {{ o.bg }}; color: {{ o.fg }}; font-family: inherit; font-weight: 700; font-size: 15px">{{ o.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-weight: 700">٣ · دورك في القبض</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <sc-for list="{{ slots }}" as="s" hint-placeholder-count="10">
+              <button onClick="{{ s.pick }}" aria-label="{{ s.aria }}" aria-pressed="{{ s.on }}" style="width: 52px; height: 62px; border: 2px solid #2A1E17; border-radius: 26px 26px 0 0; background: {{ s.bg }}; color: {{ s.fg }}; font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0">{{ s.num }}<span style="font-family: 'Noto Kufi Arabic', sans-serif; font-size: 10px; font-weight: 600">{{ s.tag }}</span></button>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; background: #E7B9A6; border: 1px solid #2A1E17"></span>مصاريف</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; background: #F3E6CF; border: 1px solid #2A1E17"></span>ببلاش</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; background: #B9D3CD; border: 1px solid #2A1E17"></span>خصم</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 380px; min-width: 0; padding: 32px; background: #1F5B5B; color: #F3E6CF; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-size: 15px">هتقبض في <strong>{{ payMonth }}</strong></span>
+        <span style="font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 64px; line-height: 1; color: #E3A72F">{{ amountTxt }} ج</span>
+        <div style="padding: 12px 14px; border: 2px dashed #F3E6CF; font-size: 15px; line-height: 1.8">{{ ruleTxt }}</div>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #3D7575; padding-bottom: 8px"><span>{{ firstLabel }}</span><strong>{{ firstInst }} ج</strong></div>
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #3D7575; padding-bottom: 8px"><span>{{ restLabel }}</span><strong>{{ restInst }} ج</strong></div>
+          <div style="display: flex; justify-content: space-between"><span>إجمالي اللي هتدفعه</span><strong>{{ totalPaid }} ج</strong></div>
+        </div>
+        <a href="Join.dc.html" style="margin-top: auto; height: 54px; border-radius: 999px; background: #E3A72F; color: #2A1E17; font-weight: 700; font-size: 17px; text-decoration: none; display: flex; align-items: center; justify-content: center; border: 2px solid #2A1E17">ادخل بالحسبة دي</a>
+        <span style="font-size: 12px; color: #CFE0DC">النسب تجريبية للعرض، ومش عرض مالي حقيقي.</span>
+      </div>
+    </section>
+
+    <section style="padding: 0 0 72px; display: flex; flex-direction: column; gap: 28px">
+      <h2 style="margin: 0; font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 52px; border-bottom: 2px solid #2A1E17; padding-bottom: 10px">الخطوات</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="7">
+          <div style="padding: 22px; border: 2px solid #2A1E17; background: {{ st.bg }}; display: flex; flex-direction: column; gap: 8px">
+            <span style="font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 44px; line-height: 1; color: #A63F1F">{{ st.n }}</span>
+            <h3 style="margin: 0; font-size: 19px">{{ st.t }}</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.8">{{ st.d }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="padding: 40px; margin-bottom: 56px; background: #EBD9B8; border: 2px solid #2A1E17; display: flex; flex-wrap: wrap; gap: 32px">
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px">
+        <h3 style="margin: 0; font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 32px">لو حد اتأخر؟</h3>
+        <p style="margin: 0; line-height: 1.9">جمعية بتغطي نصيبه من صندوق احتياطي، وإنت تقبض كامل. وإحنا اللي بنتابع معاه.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px">
+        <h3 style="margin: 0; font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 32px">مين بيدخل معايا؟</h3>
+        <p style="margin: 0; line-height: 1.9">كل عضو بيتقيّم قبل ما يدخل، وبيمضي عقد. والأدوار الأولى بتتفتح للي سجلهم أقوى.</p>
+      </div>
+    </section>
+
+    <footer style="padding: 24px 0 40px; border-top: 2px solid #2A1E17; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px">
+      <span>مشروع بورتفوليو · أبانوب رشدي · ٢٠٢٦</span>
+      <div style="display: flex; gap: 18px"><a href="Legal.dc.html">الخصوصية</a><a href="Legal.dc.html">الشروط والأحكام</a></div>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { amount: 20000, n: 10, slot: 2 }; }
+  renderVals() {
+    const ar = (x) => Number(Math.round(x)).toLocaleString('ar-EG');
+    const arp = (x) => Number(Math.round(x * 10) / 10).toLocaleString('ar-EG');
+    const { amount, n } = this.state;
+    const slot = Math.min(this.state.slot, n);
+    const third = Math.floor(n / 3);
+    const pctOf = (s) => {
+      if (s <= third) return 8 - (s - 1) * (4 / Math.max(third - 1, 1));
+      if (s > n - third) return -(2 + (s - (n - third) - 1) * (2 / Math.max(third - 1, 1)));
+      return 0;
+    };
+    const months = ['ديسمبر', 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر'];
+    const pick = (o, on) => ({ on: on ? 'true' : 'false', bg: on ? '#2A1E17' : '#F3E6CF', fg: on ? '#F3E6CF' : '#2A1E17' });
+    const amounts = [10000, 20000, 50000, 100000, 200000].map((a) => ({ label: ar(a), ...pick(a, a === amount), pick: () => this.setState({ amount: a }) }));
+    const durations = [6, 10, 12].map((m) => ({ label: ar(m) + ' شهور', ...pick(m, m === n), pick: () => this.setState({ n: m, slot: Math.min(slot, m) }) }));
+    const slots = [];
+    for (let s = 1; s <= n; s++) {
+      const p = pctOf(s);
+      const on = s === slot;
+      const base = p > 0 ? '#E7B9A6' : (p < 0 ? '#B9D3CD' : '#F3E6CF');
+      slots.push({
+        num: ar(s), tag: p > 0 ? '+' + arp(p) + '٪' : (p < 0 ? '−' + arp(-p) + '٪' : 'ببلاش'),
+        on: on ? 'true' : 'false', bg: on ? '#2A1E17' : base, fg: on ? '#F3E6CF' : '#2A1E17',
+        aria: 'الدور ' + s, pick: () => this.setState({ slot: s })
+      });
+    }
+    const p = pctOf(slot);
+    const baseInst = amount / n;
+    let firstLabel, restLabel, firstInst, restInst, totalPaid, ruleTxt;
+    if (p > 0) {
+      const fee = amount * p / 100;
+      ruleTxt = 'دور بدري: مصاريف ' + arp(p) + '٪ = ' + ar(fee) + ' ج، متقسمة على أول ' + ar(slot) + ' أقساط.';
+      firstLabel = 'القسط من شهر ١ لـ ' + ar(slot);
+      firstInst = ar(baseInst + fee / slot);
+      restLabel = slot < n ? 'القسط من شهر ' + ar(slot + 1) + ' لـ ' + ar(n) : 'باقي الأقساط';
+      restInst = slot < n ? ar(baseInst) : ar(0);
+      totalPaid = ar(amount + fee);
+    } else if (p < 0) {
+      const disc = -p;
+      ruleTxt = 'دور متأخر: خصم ' + arp(disc) + '٪ على كل الأقساط، لأنك صبرت.';
+      firstLabel = 'القسط الشهري (بعد الخصم)';
+      firstInst = ar(baseInst * (1 - disc / 100));
+      restLabel = 'وفرت في الإجمالي';
+      restInst = ar(amount * disc / 100);
+      totalPaid = ar(amount * (1 - disc / 100));
+    } else {
+      ruleTxt = 'دور في النص: من غير أي مصاريف ولا خصم.';
+      firstLabel = 'القسط الشهري';
+      firstInst = ar(baseInst);
+      restLabel = 'مصاريف إدارية';
+      restInst = ar(0);
+      totalPaid = ar(amount);
+    }
+    const steps = [
+      ['اختار المبلغ', 'من ١٠ آلاف لـ ٢٠٠ ألف، وتقدر تدخل أكتر من جمعية في نفس الوقت.'],
+      ['اختار المدة', '٦ أو ١٠ أو ١٢ شهر، وعدد الأدوار بيبقى على قد عدد الشهور.'],
+      ['اختار دورك', 'بدري بمصاريف، والنص ببلاش، وآخر بخصم.'],
+      ['اختار طريقة الدفع', 'إنستاباي، أو كارت جمعية، أو كارت بنك، أو محفظة، أو فوري.'],
+      ['ارفع بطاقتك', 'وش وضهر. ولو رفعت مستندات زيادة، أدوار بدري أكبر بتتفتحلك.'],
+      ['عنوانك والعقد', 'بتمضي على العقد إلكترونيًا، ونسخة مطبوعة بتوصلك على عنوانك.'],
+      ['أكّد وادعي', 'راجع الملخص وأكّد، وابعت لصاحبك لينك ياخد بيه خصم.']
+    ].map(([t, d], i) => ({ n: ar(i + 1), t, d, bg: i % 2 ? '#EBD9B8' : '#FFF9EC' }));
+    return { amounts, durations, slots, steps, amountTxt: ar(amount), payMonth: months[(slot - 1) % 12] + ' (الدور ' + ar(slot) + ')', ruleTxt, firstLabel, firstInst, restLabel, restInst, totalPaid };
+  }
+}
+</script>
+</body>
+</html>

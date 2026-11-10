@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: gameya_db
+    environment:
+      POSTGRES_USER: gameya
+      POSTGRES_PASSWORD: gameya
+      POSTGRES_DB: gameya
+    ports:
+      - "5433:5432"
+    volumes:
+      - gameya_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gameya"]
+      interval: 3s
+      retries: 20
+volumes:
+  gameya_pg:

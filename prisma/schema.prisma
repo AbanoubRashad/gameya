@@ -1,0 +1,278 @@
+// جمعية — portfolio demo schema.
+// All money is stored as integer EGP piasters (×100). Format only at the edges.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum CircleStatus {
+  FORMING
+  ACTIVE
+  COMPLETED
+}
+
+enum PaymentMethod {
+  INSTAPAY
+  CARD
+  BANK_CARD
+  WALLET
+  FAWRY
+}
+
+/// PROCESSING = a manual transfer was submitted and is being reviewed ("بيتراجع").
+enum InstallmentStatus {
+  DUE
+  PROCESSING
+  PAID
+  LATE
+  COVERED
+}
+
+enum PayoutStatus {
+  SCHEDULED
+  SENT
+}
+
+enum ReserveReason {
+  DEFAULT_COVER
+  RECOVERY
+  FEE_INCOME
+}
+
+enum CardTxnKind {
+  PAYOUT_IN
+  INSTALLMENT_OUT
+  PURCHASE
+  TOP_UP
+}
+
+model User {
+  id          String         @id @default(cuid())
+  phone       String         @unique
+  name        String
+  role        Role           @default(USER)
+  locale      String         @default("ar")
+  createdAt   DateTime       @default(now())
+  address     Address?
+  kyc         KycStatus?
+  credit      CreditProfile?
+  memberships Membership[]
+  referrals   Referral[]     @relation("ReferralOwner")
+  usedReferral Referral?     @relation("ReferralUser")
+  notifications Notification[]
+  cardTxns    CardTxn[]
+  joinDraft   JoinDraft?
+  /// Demo-only switch toggled from /admin: the mock payment provider fails for this user.
+  forcePaymentFailure Boolean @default(false)
+}
+
+model Address {
+  userId      String @id
+  user        User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  governorate String
+  area        String
+  line        String
+}
+
+/// Flags only. ID images are never stored anywhere.
+model KycStatus {
+  userId           String    @id
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  frontUploaded    Boolean   @default(false)
+  backUploaded     Boolean   @default(false)
+  extraDocUploaded Boolean   @default(false)
+  verifiedAt       DateTime?
+}
+
+model CreditProfile {
+  userId             String  @id
+  user               User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  score              Int     @default(70)
+  maxPayout          Int     @default(5000000)
+  earlySlotsUnlocked Boolean @default(false)
+  onTimeCount        Int     @default(0)
+  lateCount          Int     @default(0)
+}
+
+model Circle {
+  id           String       @id @default(cuid())
+  name         String?
+  image        String?
+  payoutAmount Int
+  months       Int
+  startDate    DateTime
+  status       CircleStatus @default(FORMING)
+  createdAt    DateTime     @default(now())
+  slots        Slot[]
+  memberships  Membership[]
+  reserve      ReserveEntry[]
+
+  @@index([status, payoutAmount, months])
+}
+
+model Slot {
+  id         String      @id @default(cuid())
+  circleId   String
+  circle     Circle      @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  position   Int
+  feePct     Decimal     @db.Decimal(6, 3)
+  memberId   String?     @unique
+  membership Membership? @relation("SlotMembership")
+
+  @@unique([circleId, position])
+}
+
+model Membership {
+  id               String        @id @default(cuid())
+  circleId         String
+  circle           Circle        @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  userId           String
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slotId           String        @unique
+  slot             Slot          @relation("SlotMembership", fields: [slotId], references: [id])
+  contractSignedAt DateTime
+  paymentMethod    PaymentMethod
+  referralCode     String?
+  installments     Installment[]
+  payout           Payout?
+  createdAt        DateTime      @default(now())
+
+  @@index([userId])
+}
+
+model Installment {
+  id           String            @id @default(cuid())
+  membershipId String
+  membership   Membership        @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  monthIndex   Int
+  dueDate      DateTime
+  amount       Int
+  /// Part of `amount` that is the early-slot admin fee (goes to the reserve when paid).
+  feeAmount    Int               @default(0)
+  status       InstallmentStatus @default(DUE)
+  paidAt       DateTime?
+  reserve      ReserveEntry[]
+
+  @@unique([membershipId, monthIndex])
+  @@index([status, dueDate])
+}
+
+model Payout {
+  id           String       @id @default(cuid())
+  membershipId String       @unique
+  membership   Membership   @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  amount       Int
+  scheduledFor DateTime
+  status       PayoutStatus @default(SCHEDULED)
+  sentAt       DateTime?
+}
+
+model ReserveEntry {
+  id            String        @id @default(cuid())
+  circleId      String
+  circle        Circle        @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  installmentId String?
+  installment   Installment?  @relation(fields: [installmentId], references: [id], onDelete: SetNull)
+  amount        Int
+  reason        ReserveReason
+  at            DateTime      @default(now())
+
+  @@unique([installmentId, reason])
+}
+
+model Referral {
+  code            String  @id
+  ownerId         String
+  owner           User    @relation("ReferralOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  usedById        String? @unique
+  usedBy          User?   @relation("ReferralUser", fields: [usedById], references: [id])
+  discountApplied Int     @default(0)
+}
+
+model OtpCode {
+  id        String   @id @default(cuid())
+  phone     String
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([phone, createdAt])
+}
+
+model JoinDraft {
+  userId    String   @id
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  data      Json
+  updatedAt DateTime @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String
+  title     String
+  body      String
+  channel   String   @default("whatsapp")
+  /// Params for rendering the feed item in the viewer's locale.
+  data      Json?
+  dedupeKey String   @unique
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model CardTxn {
+  id     String      @id @default(cuid())
+  userId String
+  user   User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind   CardTxnKind
+  amount Int
+  label  String
+  at     DateTime    @default(now())
+
+  @@index([userId, at])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  topic     String
+  message   String
+  ip        String?
+  createdAt DateTime @default(now())
+}
+
+model Job {
+  id       String @id @default(cuid())
+  title    String
+  team     String
+  location String
+  order    Int    @default(0)
+}
+
+model AuditLog {
+  id       String   @id @default(cuid())
+  actorId  String?
+  action   String
+  entity   String
+  entityId String
+  meta     Json?
+  at       DateTime @default(now())
+
+  @@index([entity, entityId])
+}

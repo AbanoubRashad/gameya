@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الخصوصية والشروط — جمعية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3E6CF}
+a{color:#A63F1F}a:hover{color:#7A2C14}
+</style>
+</helmet>
+<div dir="rtl" style="background: #F3E6CF; color: #2A1E17; font-family: 'Noto Kufi Arabic', sans-serif">
+  <div style="background: #2A1E17; color: #F3E6CF; text-align: center; font-size: 13px; padding: 8px 16px">نسخة تجريبية · النصوص دي مسودة للعرض ولازم محامي يراجعها قبل أي استخدام حقيقي</div>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
+    <nav aria-label="الرئيسية" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; border-bottom: 2px solid #2A1E17">
+      <a href="Balcony.dc.html" style="font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 40px; line-height: 1; color: #A63F1F; text-decoration: none">جمعية</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 15px; font-weight: 600">
+        <a href="How.dc.html" style="color: #2A1E17; text-decoration: none">إزاي بتشتغل</a>
+        <a href="About.dc.html" style="color: #2A1E17; text-decoration: none">من إحنا</a>
+        <a href="Card.dc.html" style="color: #2A1E17; text-decoration: none">الكارت</a>
+        <a href="Careers.dc.html" style="color: #2A1E17; text-decoration: none">شغل معانا</a>
+        <a href="Blog.dc.html" style="color: #2A1E17; text-decoration: none">النصايح</a>
+        <a href="Contact.dc.html" style="color: #2A1E17; text-decoration: none">كلمنا</a>
+      </div>
+      <a href="Join.dc.html" style="height: 46px; padding: 0 22px; border-radius: 999px; background: #1F5B5B; color: #F3E6CF; font-weight: 600; text-decoration: none; display: flex; align-items: center">ادخل جمعية</a>
+    </nav>
+
+    <main style="padding: 56px 0 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+      <aside style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px">
+        <h1 style="margin: 0 0 8px; font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 48px">القانوني</h1>
+        <div role="tablist" aria-label="الصفحات القانونية" style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+            <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="height: 52px; padding: 0 18px; text-align: right; border: 2px solid #2A1E17; background: {{ t.bg }}; color: {{ t.fg }}; font-family: inherit; font-weight: 700; font-size: 16px">{{ t.label }}</button>
+          </sc-for>
+        </div>
+        <span style="font-size: 13px; color: #6B5444; margin-top: 8px">آخر تحديث: ١٠ نوفمبر ٢٠٢٦</span>
+      </aside>
+
+      <article role="tabpanel" style="flex: 999 1 560px; min-width: 0; padding: 36px 40px; background: #FFF9EC; border: 2px solid #2A1E17; display: flex; flex-direction: column; gap: 22px">
+        <h2 style="margin: 0; font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 44px; color: #A63F1F">{{ title }}</h2>
+        <sc-for list="{{ sections }}" as="s" hint-placeholder-count="5">
+          <section style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 18px; border-bottom: 1px dashed #B79C7E">
+            <h3 style="margin: 0; font-size: 19px">{{ s.h }}</h3>
+            <p style="margin: 0; line-height: 2">{{ s.p }}</p>
+          </section>
+        </sc-for>
+      </article>
+    </main>
+
+    <footer style="padding: 24px 0 40px; border-top: 2px solid #2A1E17; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px">
+      <span>مشروع بورتفوليو · أبانوب رشدي · ٢٠٢٦</span>
+      <a href="Balcony.dc.html">الرجوع للرئيسية</a>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'privacy' }; }
+  renderVals() {
+    const tab = this.state.tab;
+    const docs = {
+      privacy: {
+        title: 'سياسة الخصوصية',
+        sections: [
+          { h: 'بنجمع إيه', p: 'اسمك ورقم موبايلك وعنوانك وصورة بطاقتك، وتاريخ أقساطك في الجمعيات.' },
+          { h: 'بنستخدمها في إيه', p: 'عشان نتأكد من هويتك، ونقيّم إمكانية دخولك الأدوار الأولى، ونفكّرك بمواعيد الأقساط.' },
+          { h: 'مين بيشوفها', p: 'محدش غير فريق جمعية وشركاء الدفع، وبس بالقدر اللازم لتشغيل الخدمة. ومش بنبيع بياناتك لحد.' },
+          { h: 'حماية البيانات', p: 'صور البطايق بتتخزن مشفّرة، وبتتمسح بعد قفل حسابك بفترة [تتحدد قانونيًا].' },
+          { h: 'حقوقك', p: 'تقدر تطلب نسخة من بياناتك أو تمسحها في أي وقت من صفحة كلمنا.' }
+        ]
+      },
+      terms: {
+        title: 'الشروط والأحكام',
+        sections: [
+          { h: 'الاشتراك', p: 'لما تأكد جمعية، إنت بتوافق تدفع كل الأقساط في ميعادها لحد آخر دورة.' },
+          { h: 'المصاريف والخصم', p: 'نسبة المصاريف أو الخصم بتتحدد حسب دورك، وبتظهرلك قبل التأكيد، ومش بتتغير بعد كده.' },
+          { h: 'التأخير', p: 'لو اتأخرت، جمعية بتغطي نصيبك للأعضاء التانيين، وإنت بتسدده مع [غرامة تأخير تتحدد]. والتأخير بيأثر على تقييمك.' },
+          { h: 'الانسحاب', p: 'ينفع تنسحب قبل أول قسط من غير مصاريف. بعد كده، الانسحاب بيكون حسب بنود العقد.' },
+          { h: 'نسخة تجريبية', p: 'الموقع ده مشروع بورتفوليو. ومفيش أي فلوس حقيقية بتتجمع أو بتتصرف من خلاله.' }
+        ]
+      }
+    };
+    const tabs = [['privacy', 'سياسة الخصوصية'], ['terms', 'الشروط والأحكام']].map(([id, label]) => ({
+      label, on: tab === id ? 'true' : 'false',
+      bg: tab === id ? '#2A1E17' : '#F3E6CF', fg: tab === id ? '#F3E6CF' : '#2A1E17',
+      pick: () => this.setState({ tab: id })
+    }));
+    return { tabs, title: docs[tab].title, sections: docs[tab].sections };
+  }
+}
+</script>
+</body>
+</html>
