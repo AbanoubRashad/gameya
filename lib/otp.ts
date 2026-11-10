@@ -15,8 +15,10 @@ export type OtpRequestResult =
   | { ok: false; error: "rate_limited"; retryAfterMs: number };
 
 export async function requestOtp(phone: string, ip = "unknown"): Promise<OtpRequestResult> {
-  const perPhone = await rateLimiter.limit(`otp:phone:${phone}`, 3, 10 * 60_000);
-  const perIp = await rateLimiter.limit(`otp:ip:${ip}`, 10, 60 * 60_000);
+  // Production: 3 codes / 10 min per phone, 10 / hour per IP. Dev and tests log in far more often.
+  const dev = process.env.NODE_ENV !== "production";
+  const perPhone = await rateLimiter.limit(`otp:phone:${phone}`, dev ? 50 : 3, 10 * 60_000);
+  const perIp = await rateLimiter.limit(`otp:ip:${ip}`, dev ? 500 : 10, 60 * 60_000);
   if (!perPhone.ok || !perIp.ok) {
     return { ok: false, error: "rate_limited", retryAfterMs: Math.max(perPhone.retryAfterMs, perIp.retryAfterMs) };
   }
