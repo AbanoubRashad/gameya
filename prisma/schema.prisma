@@ -44,10 +44,15 @@ enum PayoutStatus {
   SENT
 }
 
+/// DEFAULT_COVER (−) pays a late member's share into the pot; RECOVERY (+) when they pay it back;
+/// FEE_INCOME (+) early-slot fees; LATE_FEE (+) charged on recovery;
+/// DISCOUNT_SUBSIDY (−) tops up the pot by the late-slot discounts on payout day.
 enum ReserveReason {
   DEFAULT_COVER
   RECOVERY
   FEE_INCOME
+  LATE_FEE
+  DISCOUNT_SUBSIDY
 }
 
 enum CardTxnKind {
@@ -184,11 +189,14 @@ model ReserveEntry {
   circle        Circle        @relation(fields: [circleId], references: [id], onDelete: Cascade)
   installmentId String?
   installment   Installment?  @relation(fields: [installmentId], references: [id], onDelete: SetNull)
+  payoutId      String?
   amount        Int
   reason        ReserveReason
   at            DateTime      @default(now())
 
   @@unique([installmentId, reason])
+  @@unique([payoutId, reason])
+  @@index([circleId, at])
 }
 
 model Referral {

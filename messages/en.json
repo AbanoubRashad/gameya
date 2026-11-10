@@ -294,7 +294,15 @@
     "done": "Done ✓",
     "exit": "Exit",
     "stepsLabel": "Sign-up steps",
-    "labels": ["Amount", "Duration", "Your turn", "Payment", "ID", "Address & contract", "Confirm"],
+    "labels": [
+      "Amount",
+      "Duration",
+      "Your turn",
+      "Payment",
+      "ID",
+      "Address & contract",
+      "Confirm"
+    ],
     "s1h": "How much do you want?",
     "s1p": "This is the lump sum you receive once, on your turn. You can join more circles later.",
     "s2h": "How long should it run?",
@@ -304,11 +312,26 @@
     "s3p": "Early with a fee, middle for free, late with a discount. The first two turns unlock when you upload an income document in step 5.",
     "s4h": "How will you pay?",
     "pay": {
-      "INSTAPAY": ["InstaPay", "Instant transfer from any bank"],
-      "CARD": ["Gameya card", "Extra discount and auto-pay"],
-      "BANK_CARD": ["Bank card", "Visa or Meeza"],
-      "WALLET": ["Mobile wallet", "From any e-wallet"],
-      "FAWRY": ["Fawry", "At the nearest outlet"]
+      "INSTAPAY": [
+        "InstaPay",
+        "Instant transfer from any bank"
+      ],
+      "CARD": [
+        "Gameya card",
+        "Extra discount and auto-pay"
+      ],
+      "BANK_CARD": [
+        "Bank card",
+        "Visa or Meeza"
+      ],
+      "WALLET": [
+        "Mobile wallet",
+        "From any e-wallet"
+      ],
+      "FAWRY": [
+        "Fawry",
+        "At the nearest outlet"
+      ]
     },
     "s5h": "Upload your ID",
     "s5p": "A clear photo of the front and back. In this demo the button only simulates an upload.",
@@ -376,7 +399,7 @@
     "greetingEvening": "Good evening",
     "greetingMorning": "Good morning",
     "hi": "{name}",
-    "summary": "You have <b>{count, plural, =0 {no circles} one {# circle} other {# circles}}</b> running, {dueText}",
+    "summary": "You have <b>{count, plural, =0 {no circles} one {{d} circle} other {{d} circles}}</b> running, {dueText}",
     "dueThisWeek": "and one installment due this week.",
     "dueLater": "and your next installment is on {date}.",
     "noneDue": "and nothing due right now.",
@@ -384,8 +407,8 @@
     "receiptRound": "{circle} · round {round}",
     "amount": "Amount",
     "dueOn": "Due: <b>{date}</b> ({rel})",
-    "inDays": "{n, plural, =0 {today} one {tomorrow} other {in # days}}",
-    "overdueDays": "{n, plural, one {1 day late} other {# days late}}",
+    "inDays": "{n, plural, =0 {today} one {tomorrow} other {in {d} days}}",
+    "overdueDays": "{n, plural, one {1 day late} other {{d} days late}}",
     "slotFee": "Your turn's fee: <b>{fee}</b>",
     "feeMiddle": "Free (middle turn)",
     "feeEarly": "{pct} (early turn)",
@@ -413,7 +436,7 @@
     "feedEmpty": "No news yet. Anything that happens in your circles shows up here.",
     "seeCard": "See the card",
     "scoreLabel": "Your commitment score",
-    "scoreText": "{onTime} installments on time, {late, plural, =0 {none late} one {one late} other {# late}}. This is what unlocks early turns and bigger amounts.",
+    "scoreText": "{onTime} installments on time, {late, plural, =0 {none late} one {one late} other {{d} late}}. This is what unlocks early turns and bigger amounts.",
     "emptyH": "You're not in a circle yet",
     "emptyP": "Pick an amount, a duration and your turn in 5 minutes, and we'll find the nearest circle with your turn free.",
     "emptyCta": "Join your first circle",
@@ -449,13 +472,13 @@
     "stampDue": "Due",
     "stampReview": "Reviewing",
     "stampCovered": "Covered",
-    "lateBy": "{n, plural, one {1 day late} other {# days late}}",
+    "lateBy": "{n, plural, one {1 day late} other {{d} days late}}",
     "dueOn": "due {date}",
     "morePaid": "+ {n} members paid earlier",
     "seeAll": "See the full ledger",
     "hideAll": "Close the ledger",
     "yourSlot": "Your turn is <b>floor {ordinal} · {month}</b>. You'll get <em>{amount}</em> {when}, {fee}.",
-    "whenRounds": "{n, plural, =0 {this month} one {in 1 round} other {in # rounds}}",
+    "whenRounds": "{n, plural, =0 {this month} one {in 1 round} other {in {d} rounds}}",
     "whenDone": "and you've been paid ✓",
     "feeNone": "with no fee",
     "feeEarly": "with a {pct} fee",
@@ -463,7 +486,20 @@
     "guarantee": "If a member is late, Gameya covers their share from the reserve, and {name}'s payout arrives in full, on time.",
     "formingH": "The building is still going up",
     "formingP": "Waiting for {left} more members. Once full, the circle starts on the 1st of next month.",
-    "ordinals": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+    "ordinals": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
     "notFound": "This circle doesn't exist, or it isn't one of yours."
   },
   "cardApp": {
@@ -540,5 +576,54 @@
     "required": "This field is required",
     "phone_invalid": "Please enter a valid Egyptian mobile number",
     "too_short": "Write a little more"
+  },
+  "feed": {
+    "AUTO_PAID": "<b>{month} installment</b> auto-paid from your Gameya card · {amount}",
+    "PAID": "<b>{circle} installment</b> paid · {amount}",
+    "RECOVERED": "<b>Your late installment</b> in {circle} is settled. Thanks!",
+    "REMINDER": "<b>Reminder</b> {circle} installment {rel}",
+    "PAYOUT": "<b>Your payout landed!</b> {amount} from {circle}",
+    "PAYOUT_CARD": "<b>Your payout landed!</b> {amount} from {circle} on your Gameya card",
+    "LATE": "<b>Installment late</b> in {circle} · {amount}",
+    "COVERED": "<b>Gameya covered your installment</b> in {circle}. Pay it to protect your score",
+    "CHARGE_FAILED": "<b>Payment failed</b> {circle} installment · {amount}",
+    "JOINED": "<b>You joined {circle}</b> on turn {slot}",
+    "badge": {
+      "AUTO_PAID": "P",
+      "PAID": "P",
+      "RECOVERED": "P",
+      "REMINDER": "R",
+      "LATE": "!",
+      "COVERED": "!",
+      "CHARGE_FAILED": "!",
+      "JOINED": "+"
+    }
+  },
+  "payNames": {
+    "INSTAPAY": "InstaPay",
+    "CARD": "Gameya card",
+    "BANK_CARD": "Bank card",
+    "WALLET": "Mobile wallet",
+    "FAWRY": "Fawry"
+  },
+  "joinX": {
+    "errMax": "That amount is above your current limit ({max}). Pick a smaller one.",
+    "takenNote": "Crossed-out turns are taken in the nearest forming circle.",
+    "loggedAs": "Logged in as {name}",
+    "scoreNow": "Score {score}",
+    "pickAnother": "Pick another turn"
+  },
+  "appX": {
+    "allPaidH": "Nothing due",
+    "allPaidP": "All your installments are paid. We'll remind you two days before the next one.",
+    "myInstallments": "Your installments in this circle",
+    "month": "Month",
+    "due": "Due",
+    "amountCol": "Amount",
+    "statusCol": "Status",
+    "paidOk": "Paid ✓",
+    "payFailed": "Payment failed. Try another method or contact us.",
+    "empty": "Empty",
+    "reserveNote": "The reserve fund covers any late payment."
   }
 }

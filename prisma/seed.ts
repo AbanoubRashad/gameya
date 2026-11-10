@@ -9,6 +9,7 @@
 import { PrismaClient, type InstallmentStatus, type PaymentMethod } from "@prisma/client";
 import { buildSchedule, monthDate } from "../lib/fees";
 import { FEES } from "../config/fees";
+import { joinCircle } from "../lib/matching";
 
 const db = new PrismaClient();
 const EGP = 100;
@@ -135,7 +136,9 @@ async function main() {
       for (const ins of sched.installments) {
         const custom = opts.statusFor?.(slot, ins.monthIndex, key);
         const status: InstallmentStatus = custom?.status ?? (ins.monthIndex < opts.currentRound ? "PAID" : "DUE");
-        const paidAt = status === "PAID" ? addDays(ins.dueDate, (custom?.paidDay ?? 1) - 1) : null;
+        // A transfer "under review" is always yesterday's, so the demo shows the بيتراجع stamp on any day.
+        const paidAt =
+          status === "PROCESSING" ? addDays(now, -1) : status === "PAID" ? addDays(ins.dueDate, (custom?.paidDay ?? 1) - 1) : null;
         const row = await db.installment.create({
           data: { membershipId: m.id, monthIndex: ins.monthIndex, dueDate: ins.dueDate, amount: ins.amount, feeAmount: ins.feeAmount, status, paidAt },
         });
@@ -171,7 +174,7 @@ async function main() {
     payoutSentThrough: 3,
     statusFor: (_slot, month, key) => {
       if (month !== 4) return undefined;
-      if (key === "sara") return { status: "PROCESSING" };
+      if (key === "sara") return { status: "PROCESSING", paidDay: 8 };
       if (key === "karim" || key === "hany") return { status: "LATE" };
       if (key === "maryam") return { status: "PAID", paidDay: 1 };
       if (key === "abanoub") return { status: "PAID", paidDay: 3 };
@@ -205,6 +208,11 @@ async function main() {
 
   // Seed reserve capital so the demo reserve can cover the two late members from day one.
   await db.reserveEntry.create({ data: { circleId: shoghl.circle.id, amount: 1_000_000, reason: "FEE_INCOME" } });
+
+  // A circle still forming (20,000 / 10): the wizard shows these slots as taken.
+  for (const [key, slot, pay] of [["sherif", 4, "INSTAPAY"], ["karim", 6, "FAWRY"], ["dina", 9, "WALLET"]] as const) {
+    await joinCircle(db, { userId: ids[key], amountEgp: 20000, n: 10, slot, pay });
+  }
 
   console.log("Feed + card…");
   const a = ids.abanoub;
