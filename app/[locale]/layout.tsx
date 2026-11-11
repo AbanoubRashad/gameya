@@ -2,12 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Aref_Ruqaa, Noto_Kufi_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { SITE_URL, organizationJsonLd } from "@/lib/seo";
+import { SITE_URL, jsonLd, organizationJsonLd } from "@/lib/seo";
 import "../globals.css";
 
-const aref = Aref_Ruqaa({ weight: ["400", "700"], subsets: ["arabic", "latin"], variable: "--font-aref", display: "swap" });
+const aref = Aref_Ruqaa({ weight: ["700"], subsets: ["arabic", "latin"], variable: "--font-aref", display: "swap" });
 const kufi = Noto_Kufi_Arabic({ weight: ["400", "600", "700"], subsets: ["arabic", "latin"], variable: "--font-kufi", display: "swap" });
 
 export function generateStaticParams() {
@@ -40,6 +40,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export const viewport: Viewport = { themeColor: "#A63F1F", width: "device-width", initialScale: 1 };
 
+const CLIENT_NAMESPACES = ["common", "nav", "how", "blog", "contact", "login", "join", "joinX", "appX", "admin", "profile", "errors"];
+
 const SW = "if('serviceWorker' in navigator&&location.hostname!=='localhost'){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')})}";
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
@@ -47,6 +49,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "common" });
+  // Only namespaces used by client components are sent to the browser.
+  const all = await getMessages();
+  const clientMessages = Object.fromEntries(CLIENT_NAMESPACES.filter((k) => k in all).map((k) => [k, all[k]]));
 
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${aref.variable} ${kufi.variable}`}>
@@ -57,8 +62,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         >
           {t("skip")}
         </a>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(locale)) }} />
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationJsonLd(locale)) }} />
+        <NextIntlClientProvider messages={clientMessages}>{children}</NextIntlClientProvider>
         <script dangerouslySetInnerHTML={{ __html: SW }} />
       </body>
     </html>

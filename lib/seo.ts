@@ -15,6 +15,11 @@ export function organizationJsonLd(locale: string) {
   };
 }
 
+/** JSON for an inline <script type="application/ld+json">, with "<" escaped so it can't close the tag. */
+export function jsonLd(value: unknown) {
+  return JSON.stringify(value).replace(/</g, String.fromCharCode(92) + "u003c");
+}
+
 /** Localised path (Arabic is the default locale and has no prefix). */
 export function localePath(locale: string, path: string) {
   return locale === "ar" ? path || "/" : `/en${path === "/" ? "" : path}`;

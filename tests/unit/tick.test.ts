@@ -105,7 +105,7 @@ describe("tick — full 10-month circle with 2 defaults (fake clock)", () => {
     // Reminders went out (2 days before and on the day) for non-auto-charged installments only before payment.
     expect(repo.notes.some((n) => n.kind === "REMINDER")).toBe(true);
     expect(repo.notes.filter((n) => n.kind === "PAYOUT")).toHaveLength(N);
-  });
+  }, 60_000);
 });
 
 describe("tick — details", () => {

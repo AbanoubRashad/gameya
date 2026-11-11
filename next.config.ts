@@ -14,6 +14,23 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["@react-pdf/renderer"],
   images: { formats: ["image/avif", "image/webp"] },
+  // Files read at runtime from disk.
+  outputFileTracingIncludes: {
+    "/api/contract/[membershipId]": ["./assets/fonts/**"],
+    "/[locale]/blog": ["./content/blog/**"],
+    "/[locale]/blog/[slug]": ["./content/blog/**"],
+    "/sitemap.xml": ["./content/blog/**"],
+  },
+  webpack(config, { dev }) {
+    // Writing e2e screenshots must not trigger dev reloads.
+    if (dev) {
+      config.watchOptions = {
+        ...config.watchOptions,
+        ignored: ["**/node_modules/**", "**/.git/**", "**/tests/**", "**/test-results/**", "**/playwright-report/**", "**/design-reference/**"],
+      };
+    }
+    return config;
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

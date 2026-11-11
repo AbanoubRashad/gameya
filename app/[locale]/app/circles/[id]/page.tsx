@@ -163,7 +163,7 @@ async function Building({ c, locale }: { c: CircleDetail; locale: Locale }) {
               ? { row: "bg-paper text-terracotta", win: "bg-terracotta" }
               : done
                 ? { row: "bg-cream text-ink", win: "bg-teal" }
-                : { row: "bg-sand text-muted", win: "bg-line" };
+                : { row: "bg-sand text-muted", win: "bg-muted" };
           const month = f.payoutDate ? monthYear(f.payoutDate, locale) : "";
           const status = isNow ? t("statusNow") : done ? t("statusPaid") : mine ? t("statusYours") : t("statusNext");
           return (
@@ -188,7 +188,7 @@ async function Building({ c, locale }: { c: CircleDetail; locale: Locale }) {
                 </span>
                 <span className="text-[13px] opacity-85">{isNow ? t("collectingNow", { month }) : month}</span>
               </div>
-              <span className={cx("text-[13px] font-bold whitespace-nowrap", isNow && "animate-pulse motion-reduce:animate-none")}>{status}</span>
+              <span className="text-[13px] font-bold whitespace-nowrap">{status}</span>
             </li>
           );
         })}
