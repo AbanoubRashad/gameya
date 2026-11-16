@@ -437,7 +437,7 @@ export function JoinWizard({ initial, startISO, taken, user, referralCode }: Wiz
               <p className="m-0 leading-[1.9]">{t("s7p")}</p>
               {user && (
                 <div className="px-[18px] py-4 border-2 border-dashed border-teal flex flex-wrap gap-3 items-center justify-between">
-                  <span className="text-sm">{t("refer")}</span>
+                  <span className="text-sm">{t("refer", { amount: money(FEES.referralDiscount * EGP, locale) })}</span>
                   <span className="flex items-center gap-2">
                     <span dir="ltr" className="font-mono font-bold px-[10px] py-[6px] bg-cream border border-ink">
                       {user.referralLink}
@@ -519,6 +519,11 @@ export function JoinWizard({ initial, startISO, taken, user, referralCode }: Wiz
             {s.kind === "early" && slot < n && <Row k={c("months", { n: `${num(slot + 1)}–${num(n)}` })} v={money(s.restInstallment, locale)} />}
             <Row k={t("payLabel")} v={payNames(pay)[0]} />
           </dl>
+          {referralCode && (
+            <span className="text-xs font-bold text-mustard border border-dashed border-mustard px-2 py-1">
+              {tx("refApplied", { amount: money(FEES.referralDiscount * EGP, locale) })}
+            </span>
+          )}
           <span className="text-xs text-teal-text mt-1">{c("demoNote")}</span>
           {user && <span className="text-xs text-teal-text">{tx("loggedAs", { name: user.name })} · {tx("scoreNow", { score: num(kyc?.score ?? 70) })}</span>}
           <span className="sr-only">{formatEGP(s.totalPaid, locale)}</span>

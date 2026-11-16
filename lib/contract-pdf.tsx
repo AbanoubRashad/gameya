@@ -1,15 +1,15 @@
-import "server-only";
 import path from "node:path";
 import { Document, Font, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import { dayMonth, formatPct, money, monthYear, type Locale } from "@/lib/format";
 
 const FONT_DIR = path.join(process.cwd(), "assets", "fonts");
+// Tajawal has whole, pre-built dotted letters. (Noto Kufi builds them from parts and
+// react-pdf misplaces the dots in right-to-left text.)
 Font.register({
   family: "Kufi",
   fonts: [
-    { src: path.join(FONT_DIR, "NotoKufiArabic-Regular.ttf") },
-    // The bold cut mis-shapes some initial letters in react-pdf, so bold maps to the regular file.
-    { src: path.join(FONT_DIR, "NotoKufiArabic-Regular.ttf"), fontWeight: 700 },
+    { src: path.join(FONT_DIR, "Tajawal-Regular.ttf") },
+    { src: path.join(FONT_DIR, "Tajawal-Bold.ttf"), fontWeight: 700 },
   ],
 });
 Font.registerHyphenationCallback((w) => [w]);
@@ -43,14 +43,14 @@ export async function renderContract(d: ContractData): Promise<Buffer> {
     brand: { fontSize: 26, fontWeight: 700, color: C.terracotta, textAlign: align },
     h1: { fontSize: 15, fontWeight: 700, marginTop: 4, marginBottom: 12, textAlign: align },
     box: { borderWidth: 2, borderColor: C.ink, padding: 10, marginBottom: 12 },
-    row: { flexDirection: dir, justifyContent: "space-between", paddingVertical: 3, borderBottomWidth: 1, borderBottomColor: C.line, borderBottomStyle: "dashed" },
+    row: { flexDirection: dir, justifyContent: "space-between", alignItems: "center", paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: C.line, borderBottomStyle: "dashed" },
     k: { color: C.muted },
     v: { fontWeight: 700 },
     p: { lineHeight: 1.8, textAlign: align, marginBottom: 6 },
     th: { flexDirection: dir, backgroundColor: "#EBD9B8", paddingVertical: 4, paddingHorizontal: 6, fontWeight: 700 },
-    td: { flexDirection: dir, paddingVertical: 3, paddingHorizontal: 6, borderBottomWidth: 1, borderBottomColor: C.line },
+    td: { flexDirection: dir, paddingVertical: 5, paddingHorizontal: 6, borderBottomWidth: 1, borderBottomColor: C.line },
     col: { flex: 1, textAlign: align },
-    stamp: { position: "absolute", top: 70, [ar ? "left" : "right"]: 40, width: 90, height: 90, borderRadius: 45, borderWidth: 3, borderColor: C.teal, color: C.teal, textAlign: "center", paddingTop: 30, fontSize: 14, fontWeight: 700, transform: "rotate(-12deg)" },
+    stamp: { position: "absolute", top: 40, [ar ? "left" : "right"]: 44, width: 72, height: 72, borderRadius: 36, borderWidth: 3, borderColor: C.teal, color: C.teal, textAlign: "center", paddingTop: 25, fontSize: 13, fontWeight: 700, transform: "rotate(-12deg)" },
     foot: { marginTop: 14, fontSize: 8, color: C.muted, textAlign: align },
   });
 

@@ -53,3 +53,12 @@ Defaults chosen while building, so they can be reviewed or changed later. Everyt
 
 - Next.js 15 (App Router), Prisma 6 (Prisma 7 changes configuration; not needed here), Tailwind v4 tokens in `@theme`, Zod 3.
 - Fonts via `next/font/google`. The PDF uses a bundled Noto Kufi Arabic TTF.
+
+## Referral reward (2026-11-16)
+
+A referral code gives a flat discount (`FEES.referralDiscount`, EGP) on one installment to each side: the new member's first installment and the inviter's next unpaid one. It comes off the pot share only (`discountInstallment`), so on payout day the reserve tops the pot up through the same `DISCOUNT_SUBSIDY` entry as late-slot discounts. A code works once, and a member can only be referred once. `scripts/check-referral.ts` checks the whole flow against the dev database and cleans up after itself.
+
+## Contract PDF font (2026-11-16)
+
+The PDF uses Tajawal. Noto Kufi Arabic builds dotted letters from parts, and `@react-pdf/renderer` misplaced those dots in right-to-left text (ج lost its dot, ف read as م). Tajawal ships whole letters and renders correctly; checked by rasterising the PDF with an independent renderer (PyMuPDF).
+

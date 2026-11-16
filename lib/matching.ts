@@ -1,5 +1,5 @@
 import { Prisma, type PaymentMethod, type PrismaClient } from "@prisma/client";
-import { buildSchedule, monthDate } from "@/lib/fees";
+import { buildSchedule, discountInstallment, monthDate } from "@/lib/fees";
 import { FEES } from "@/config/fees";
 
 export class JoinError extends Error {
@@ -108,11 +108,40 @@ export async function joinCircle(db: PrismaClient, input: JoinInput) {
       });
       await tx.payout.create({ data: { membershipId: membership.id, amount, scheduledFor: sched.payoutDate } });
 
+      // Referral: the new member and the friend who invited them each get a flat discount
+      // on one installment (the new member's first, the inviter's next unpaid one).
       if (input.referralCode) {
         const ref = await tx.referral.findUnique({ where: { code: input.referralCode.toUpperCase() } });
-        if (ref && ref.ownerId !== userId && !ref.usedById) {
-          const used = await tx.referral.findFirst({ where: { usedById: userId } });
-          if (!used) await tx.referral.update({ where: { code: ref.code }, data: { usedById: userId, discountApplied: FEES.referralDiscount * 100 } });
+        const alreadyReferred = await tx.referral.findFirst({ where: { usedById: userId } });
+        if (ref && ref.ownerId !== userId && !ref.usedById && !alreadyReferred) {
+          const discount = FEES.referralDiscount * 100;
+          const first = await tx.installment.findFirstOrThrow({ where: { membershipId: membership.id, monthIndex: 1 } });
+          const mine = discountInstallment(first.amount, first.feeAmount, discount);
+          await tx.installment.update({ where: { id: first.id }, data: { amount: mine.amount } });
+
+          const theirs = await tx.installment.findFirst({
+            where: { status: "DUE", membership: { userId: ref.ownerId } },
+            orderBy: [{ dueDate: "asc" }, { amount: "desc" }],
+            include: { membership: { include: { circle: { select: { name: true } } } } },
+          });
+          if (theirs) {
+            const reward = discountInstallment(theirs.amount, theirs.feeAmount, discount);
+            await tx.installment.update({ where: { id: theirs.id }, data: { amount: reward.amount } });
+            await tx.notification.create({
+              data: {
+                userId: ref.ownerId,
+                kind: "REFERRAL",
+                title: "صاحبك دخل بدعوتك",
+                body: `خصم على قسطك الجاي في ${theirs.membership.circle.name}`,
+                data: { circle: theirs.membership.circle.name, amount: reward.applied },
+                dedupeKey: `referral:${ref.code}`,
+              },
+            });
+          }
+          await tx.referral.update({ where: { code: ref.code }, data: { usedById: userId, discountApplied: mine.applied } });
+          await tx.auditLog.create({
+            data: { actorId: userId, action: "referral.applied", entity: "Referral", entityId: ref.code, meta: { discount: mine.applied, ownerId: ref.ownerId } },
+          });
         }
       }
 

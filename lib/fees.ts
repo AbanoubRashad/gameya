@@ -173,6 +173,16 @@ export function isEarlyLocked(slot: number, cfg: FeeConfig = FEES): boolean {
   return slot <= cfg.earlyLockedSlots;
 }
 
+/**
+ * Take a flat discount (e.g. a referral reward) off one installment.
+ * It only comes off the pot share — never the fee portion — and never below zero.
+ * The reserve makes the pot whole on payout day, like the late-slot discounts.
+ */
+export function discountInstallment(amount: number, feeAmount: number, discount: number): { amount: number; applied: number } {
+  const applied = Math.max(0, Math.min(Math.floor(discount), amount - feeAmount));
+  return { amount: amount - applied, applied };
+}
+
 function assertShape(n: number, slot: number) {
   if (!Number.isInteger(n) || n < 2) throw new RangeError("n must be an integer >= 2");
   if (!Number.isInteger(slot) || slot < 1 || slot > n) throw new RangeError("slot must be within 1..n");

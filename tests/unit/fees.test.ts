@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   approxInstallment,
+  discountInstallment,
   buildSchedule,
   isEarlyLocked,
   monthDate,
@@ -173,5 +174,13 @@ describe("helpers", () => {
   });
   it("custom config", () => {
     expect(slotFeePct(10, 1, { ...FEES, earlyMaxPct: 10 } as unknown as typeof FEES)).toBe(10);
+  });
+  it("discountInstallment takes a flat discount off the pot share only", () => {
+    expect(discountInstallment(200000, 0, 10000)).toEqual({ amount: 190000, applied: 10000 });
+    // early slot: 2,600 with a 600 fee portion; the fee is never discounted
+    expect(discountInstallment(260000, 60000, 10000)).toEqual({ amount: 250000, applied: 10000 });
+    expect(discountInstallment(5000, 0, 10000)).toEqual({ amount: 0, applied: 5000 });
+    expect(discountInstallment(60000, 60000, 10000)).toEqual({ amount: 60000, applied: 0 });
+    expect(discountInstallment(200000, 0, -5)).toEqual({ amount: 200000, applied: 0 });
   });
 });

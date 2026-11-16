@@ -244,6 +244,7 @@ async function Feed({ feed, locale }: { feed: Dashboard["feed"]; locale: Locale 
     REMINDER: "bg-mustard text-ink",
     PAYOUT: "bg-terracotta text-cream",
     JOINED: "bg-ink text-cream",
+    REFERRAL: "bg-mustard text-ink",
   };
   return (
     <ul className="list-none m-0 p-0">

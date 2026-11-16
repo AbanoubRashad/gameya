@@ -357,7 +357,7 @@
     "agree": "I've read the contract and agree to sign it electronically",
     "s7h": "Review & confirm",
     "s7p": "Everything is in the summary. If it looks right, confirm and you'll join the nearest circle with your turn free.",
-    "refer": "Invite a friend and you both get a discount [amount TBD]",
+    "refer": "Invite a friend and you each get {amount} off an installment",
     "copy": "Copy",
     "copied": "Copied ✓",
     "confirm": "Confirm the circle",
@@ -596,8 +596,10 @@
       "LATE": "!",
       "COVERED": "!",
       "CHARGE_FAILED": "!",
-      "JOINED": "+"
-    }
+      "JOINED": "+",
+      "REFERRAL": "R"
+    },
+    "REFERRAL": "<b>Your friend joined with your link!</b> {amount} off your next installment in {circle}"
   },
   "payNames": {
     "INSTAPAY": "InstaPay",
@@ -611,7 +613,8 @@
     "takenNote": "Crossed-out turns are taken in the nearest forming circle.",
     "loggedAs": "Logged in as {name}",
     "scoreNow": "Score {score}",
-    "pickAnother": "Pick another turn"
+    "pickAnother": "Pick another turn",
+    "refApplied": "Joining with a friend's invite: {amount} off your first installment"
   },
   "appX": {
     "allPaidH": "Nothing due",
