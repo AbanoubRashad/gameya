@@ -2,6 +2,33 @@
 
 Not deployed yet. These are the steps.
 
+## 0. Where things stand (2026-11-16)
+
+- The Vercel project `gameya` exists and this folder is linked to it (`.vercel/`), but nothing is deployed yet.
+- There is no GitHub repository yet, and no hosted database: the Supabase free plan's two project slots are in use by other projects.
+- Two steps need the account owner, then the rest is scripted:
+
+```bash
+# 1) GitHub: create an empty public repo named "gameya" at https://github.com/new, then
+git remote add origin https://github.com/<you>/gameya.git
+git push -u origin master
+
+# 2) Database: a free Neon Postgres through Vercel (you accept Neon's terms once)
+npx vercel integration accept-terms neon
+npx vercel integration add neon --billing-plan free_v3 --name gameya-db --meta region=fra1 --meta auth=false
+#    This sets DATABASE_URL (pooled) and DATABASE_URL_UNPOOLED on the project.
+#    Add DIRECT_URL with the same value as DATABASE_URL_UNPOOLED, plus AUTH_SECRET, AUTH_TRUST_HOST=true,
+#    CRON_SECRET, NEXT_PUBLIC_SITE_URL and DEMO_SHOW_OTP=true (see the table below).
+
+# 3) Schema + demo data, then deploy
+npx vercel env pull .env.production.local
+npx dotenv -e .env.production.local -- npx prisma migrate deploy
+npx dotenv -e .env.production.local -- npx prisma db seed
+npx vercel deploy --prod
+```
+
+Any Postgres works (Prisma only needs the two URLs); Supabase is described below for when a slot is free.
+
 ## 1. Database (Supabase)
 
 1. Create a Supabase project (region close to Egypt, e.g. `eu-central-1`).
